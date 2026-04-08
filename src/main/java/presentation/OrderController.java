@@ -1,0 +1,21 @@
+package presentation;
+
+import business.OrderService;
+
+public class OrderController {
+
+    private OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    public void handleUserRequest(Long productId, int quantity) {
+        try {
+            orderService.placeOrder(productId, quantity);
+            System.out.println("Order successful!");
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
